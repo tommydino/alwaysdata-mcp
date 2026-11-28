@@ -1,0 +1,3 @@
+[mcp_servers.alwaysdata]
+command = "sh"
+args = ["/absolute/path/to/alwaysdata-mcp/run-mcp.sh"]

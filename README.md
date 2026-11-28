@@ -13,7 +13,7 @@ The Alwaysdata REST API does not transfer a project checkout. This server theref
 
 ## Configure
 
-Copy `.env.example` to `.env` and set:
+Copy `.env.local.example` to `.env` and set:
 
 ```env
 ALWAYSDATA_API_TOKEN=your_token
@@ -33,21 +33,15 @@ npm run build
 
 ## Configure Codex
 
-Add a server entry to your Codex MCP configuration. Use absolute paths and the path to this checkout:
+The repo includes `.codex/config.toml` as a template. Codex still needs a local MCP entry to start the server; project files cannot start a local process on their own. Add the following to `~/.codex/config.toml`, replacing the path with the absolute path to this checkout:
 
 ```toml
 [mcp_servers.alwaysdata]
-command = "node"
-args = ["/absolute/path/to/alwaysdata-mcp/dist/index.js"]
-
-[mcp_servers.alwaysdata.env]
-ALWAYSDATA_API_TOKEN = "your_token"
-ALWAYSDATA_ACCOUNT = "your_account"
-ALWAYSDATA_SSH_HOST = "ssh-your_account.alwaysdata.net"
-ALWAYSDATA_SSH_USER = "your_account"
+command = "sh"
+args = ["/absolute/path/to/alwaysdata-mcp/run-mcp.sh"]
 ```
 
-Alternatively run `npm run dev` from the checkout with the variables in the shell environment. Restart Codex after changing MCP configuration.
+The launcher loads `.env` from this repo and starts the built server. Restart Codex after changing MCP configuration.
 
 ## Tools
 
