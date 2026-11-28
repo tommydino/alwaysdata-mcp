@@ -1,0 +1,25 @@
+{
+  "name": "alwaysdata-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server for managing Alwaysdata sites and deploying GitHub projects over SSH.",
+  "type": "module",
+  "bin": {
+    "alwaysdata-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "engines": { "node": ">=20" }
+}
