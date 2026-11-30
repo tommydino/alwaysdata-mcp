@@ -23,6 +23,7 @@ ALWAYSDATA_SSH_USER=your_account
 ```
 
 Keep `.env` private; it is excluded by `.gitignore`. The API token has the permissions of your Alwaysdata profile. Create a token just for this integration and do not paste it into chat or commit it.
+Set the local file permissions with `chmod 600 .env` so other users on the computer cannot read it.
 
 Install and build:
 
@@ -61,13 +62,15 @@ Example deploy arguments:
 }
 ```
 
-The destination should be a directory dedicated to the deployed application. The deploy tool never force-pushes, resets, or deletes files. Existing Git checkouts are updated with `git pull --ff-only`; if the remote and local histories diverge, deployment stops and reports the error. SSH host key verification is strict, and SSH keys/host entries are managed by the user.
+The destination should be a directory dedicated to the deployed application. The deploy tool never force-pushes, resets, or deletes files. Existing Git checkouts are fetched and updated with a fast-forward-only merge; if the remote and local histories diverge, deployment stops and reports the error. SSH host key verification is strict, and SSH keys/host entries are managed by the user.
+For an existing checkout, its Git root must be the destination directory and its `origin` URL must exactly match `repository_url`. Standard GitHub SSH URLs such as `git@github.com:OWNER/PROJECT.git` are supported.
 
 For private GitHub repositories, configure GitHub SSH access on the Alwaysdata account (or another non-interactive Git credential mechanism) before deploying.
 
 ## Security notes
 
-- Credentials come only from the process environment; no secret is read from a repository file.
+- The launcher reads credentials from the local `.env` file into the process environment. Keep that file private and untracked.
+- Site inspection returns only selected non-secret fields. Alwaysdata environment variables and startup commands are omitted.
 - SSH commands use fixed arguments, validate destination paths and shell-quote repository inputs.
 - SSH runs with batch mode and strict host-key checking, so it will not prompt for passwords or trust unknown hosts.
 - Deploying runs Git commands on the selected Alwaysdata account and changes the selected destination directory.
