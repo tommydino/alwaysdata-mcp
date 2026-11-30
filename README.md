@@ -26,16 +26,9 @@ ALWAYSDATA_SSH_USER=your_account
 
 Create the token in your Alwaysdata profile. Keep `.env` private and never commit it or paste its contents into chat.
 
-## 2. Make Codex see the tools
+## 2. Make the tools visible in Codex Desktop
 
-Run this **on the computer where Codex runs**. Replace the example path with the absolute path to your checkout:
-
-```sh
-codex mcp add alwaysdata -- sh /absolute/path/to/alwaysdata-mcp/run-mcp.sh
-codex mcp list
-```
-
-Alternatively, add this entry to `~/.codex/config.toml`:
+In Codex Desktop, the local MCP process is launched from your user configuration. Open `~/.codex/config.toml` on the same computer as the Desktop app and add this entry, replacing the example path with the absolute path to your checkout:
 
 ```toml
 [mcp_servers.alwaysdata]
@@ -43,9 +36,9 @@ command = "sh"
 args = ["/absolute/path/to/alwaysdata-mcp/run-mcp.sh"]
 ```
 
-Use one method. The `.codex/config.toml` in this repository is only a template and does not register the server for your Codex installation. The launcher reads `.env` from this checkout and runs `dist/index.js`. Restart Codex after adding the server or rebuilding it, then open a new chat.
+The `.codex/config.toml` in this repository is only a template and does not register the server for your Desktop app. The launcher reads `.env` from this checkout and runs `dist/index.js`. Fully quit and reopen Codex Desktop after adding the server or rebuilding it, then open a new local chat.
 
-To check discovery, ask Codex: **“List my Alwaysdata sites using `alwaysdata_list_sites`.”** It should return site IDs and addresses. If Codex cannot find the tool, check `codex mcp list`, the absolute path, `.env`, and `dist/index.js`. Running `sh /absolute/path/to/alwaysdata-mcp/run-mcp.sh` in a terminal shows startup errors; on success it waits silently for MCP input. Stop it with Ctrl+C.
+To check discovery in the Desktop chat, ask: **“List my Alwaysdata sites using `alwaysdata_list_sites`.”** It should return site IDs and addresses. If Codex cannot find the tool, check the absolute path, `.env`, and `dist/index.js`. You can optionally run `codex mcp list` in a terminal to confirm the server is registered. Running `sh /absolute/path/to/alwaysdata-mcp/run-mcp.sh` shows startup errors; on success it waits silently for MCP input. Stop it with Ctrl+C.
 
 ## Tools and examples
 
@@ -84,7 +77,7 @@ Use a dedicated destination under `/home/ACCOUNT/`. For an existing checkout, th
 
 | Symptom | Check |
 | --- | --- |
-| Tools do not appear in Codex | Confirm `codex mcp list` shows `alwaysdata`; restart Codex and open a new chat. |
+| Tools do not appear in Codex Desktop | Confirm the entry exists in `~/.codex/config.toml`, fully quit and reopen the app, and start a new local chat. |
 | `.env` or `dist/index.js` is missing | Create `.env` in this checkout; run `npm ci && npm run build` here. |
 | API returns HTTP 401/403 | Check the token and account name in `.env`, then restart Codex. |
 | SSH fails | Check host, user, key, and known-host fingerprint from the Codex computer. |
